@@ -23,8 +23,6 @@ Las tecnologias que voy a usar y verifique que todo si concordara
 
 ---
 
-## Uso de inteligencia artificial
-
 **Herramienta(s) usada(s):**
 Claude
 
@@ -37,3 +35,14 @@ Ejecuté el sistema en Docker Desktop con docker compose up --build y comprobé 
 dos nodos quedaron enlazados, que se resuelven por nombre y que el chat entre ana@node-a y beto@node-b funciona en
 ambos sentidos, con los logs mostrando el reenvío y la entrega.
 
+---
+
+**Herramienta(s) usada(s):**
+Claude
+
+**Para qué la usé:**
+Para construir todo el codigo con interfaz ya funcionando, y todo lo que se pidio más el documento final.
+
+**Qué verifiqué o modifiqué yo:**
+Ejecuté el sistema en Docker Desktop con docker compose up --build lo probe todo para que funcione como deberia de funcionar
+y corregi algunas cosas del documento final

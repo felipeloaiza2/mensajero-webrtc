@@ -1,9 +1,77 @@
 <!doctype html>
 <html lang="es">
-<head><meta charset="utf-8"><title>Mensajero WebRTC</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mensajero WebRTC</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
 <body>
-  <h1>Mensajero WebRTC</h1>
-  <p>Nodo en ejecución. La interfaz gráfica llega en la Fase 3.</p>
-  <p>Estado: <a href="/health">/health</a> · Usuarios: <a href="/api/users">/api/users</a></p>
+
+  <!-- Pantalla de conexión: el usuario elige su nombre -->
+  <section id="login">
+    <h1>Mensajero WebRTC</h1>
+    <p>Escribe tu nombre para conectarte a este nodo.</p>
+    <label for="nameInput">Tu nombre</label>
+    <input id="nameInput" type="text" maxlength="32" placeholder="ana" autocomplete="off">
+    <button id="connectBtn">Conectar</button>
+    <div class="err" id="loginErr"></div>
+  </section>
+
+  <!-- Aplicación principal -->
+  <section id="app" hidden>
+    <header id="topbar">
+      <div><b id="myId">—</b> · nodo <span id="myNode">—</span></div>
+      <div id="connState">conectando…</div>
+      <div id="peerBox">
+        <span class="dot" id="peerDot"></span>
+        <input id="peerInput" type="text" placeholder="usuario@nodo" autocomplete="off">
+        <button id="peerSetBtn">Fijar</button>
+      </div>
+    </header>
+
+    <main id="main">
+      <div class="video-pane">
+        <div id="incomingCall" hidden>
+          <span><b id="callerName"></b> te está llamando</span>
+          <button class="accept" id="acceptBtn">Contestar</button>
+          <button class="reject" id="rejectBtn">Rechazar</button>
+        </div>
+
+        <div class="video-box">
+          <video id="remoteVideo" autoplay playsinline></video>
+          <div class="placeholder" id="remotePlaceholder">Sin videollamada activa</div>
+          <div class="pip">
+            <video id="localVideo" autoplay playsinline muted></video>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button class="btn call" id="callBtn">Llamar</button>
+          <button class="btn hangup" id="hangupBtn" disabled>Colgar</button>
+          <button class="btn" id="micBtn" disabled>Silenciar micrófono</button>
+          <button class="btn" id="camBtn" disabled>Apagar cámara</button>
+        </div>
+      </div>
+
+      <aside class="chat-pane">
+        <div class="chat-hd">Chat</div>
+        <div class="messages" id="messages"></div>
+        <div class="chat-in">
+          <input type="text" id="chatInput" placeholder="Escribe un mensaje…" autocomplete="off">
+          <button id="chatSendBtn">Enviar</button>
+          <button id="fileBtn" disabled title="Disponible durante una llamada conectada">Adjuntar archivo</button>
+          <input type="file" id="fileInput" hidden>
+        </div>
+      </aside>
+    </main>
+
+    <div id="errorBanner" hidden>
+      <span id="errorText"></span>
+      <button id="errorClose">✕</button>
+    </div>
+  </section>
+
+  <script type="module" src="/js/app.js"></script>
 </body>
 </html>

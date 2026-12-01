@@ -1,0 +1,66 @@
+@startuml componentes_v2
+' Diagrama UML de componentes (ACTUALIZADO, Fase 3) - Mensajero WebRTC (Jhon Felipe Loaiza Restrepo)
+skinparam shadowing false
+skinparam dpi 220
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontSize 11
+skinparam componentStyle uml2
+skinparam ArrowColor #444444
+skinparam ComponentBorderColor #355C7D
+skinparam ComponentBackgroundColor #EAF1F8
+skinparam PackageBorderColor #999999
+skinparam PackageBackgroundColor #FAFAFA
+skinparam InterfaceBackgroundColor #FFFFFF
+skinparam nodesep 22
+skinparam ranksep 32
+
+package "Navegador (HTML + CSS + JavaScript)" as CLI {
+  component "app.js\n(wiring de la interfaz)" as UI
+  component "filetransfer.js\nTransferencia de archivos" as File
+  component "call.js\nRTCPeerConnection" as Peer
+  component "Captura de medios\ngetUserMedia" as Media
+  component "Chat (vía signaling.js)" as Chat
+  component "signaling.js\nCliente WebSocket" as SigC
+}
+
+component "Servidor STUN público\n(stun.l.google.com)" as Turn
+
+package "Nodo A / Nodo B (contenedor Docker con Node.js)" as NODO {
+  component "server.js:\nServidor web estático\n(Express, /public)" as Static
+  component "server.js:\nServidor de señalización\n(ws, /ws y /peer)" as Sig
+  component "Enlace entre\nnodos (/peer)" as Link
+  component "Registro de\neventos (logs)" as Log
+}
+
+() "ISignaling\n(mensajes JSON)" as ISig
+() "WS /ws" as IWS
+() "HTTP" as IHTTP
+() "WS /peer" as IPEER
+
+UI -down-> File
+UI -down-> Peer
+UI -down-> Media
+UI -down-> Chat
+File -right-> Peer : RTCDataChannel "file"
+Peer -right-> Media : MediaStream
+Chat -down-> ISig : requiere
+Peer -down-> ISig : requiere (offer/answer/candidate/hangup)
+SigC -up- ISig
+
+SigC -down-> IWS : WS\n(ws://nodo:puerto/ws)
+UI -right-> IHTTP : HTTP\n(sirve index.html, styles.css, js/*.js)
+Sig -up- IWS
+Static -up- IHTTP
+Sig -right-> Link : reenvía al\notro nodo
+Link -right- IPEER
+Sig -down-> Log
+Link -down-> Log
+Peer ..> Turn : ICE (STUN)\nUDP 3478
+
+note bottom of NODO
+  Cambio frente al diseño inicial: sin proxy HTTPS (Caddy) ni TURN (coturn);
+  no hicieron falta para la demostración en el mismo equipo. El resto se
+  construyó tal como se planeó: un solo proceso server.js sirve la interfaz
+  estática (Express) y la señalización (dos WebSocketServer, /ws y /peer).
+end note
+@enduml

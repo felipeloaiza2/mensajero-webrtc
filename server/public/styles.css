@@ -1,0 +1,116 @@
+:root {
+  --azul: #355C7D;
+  --azul-claro: #EAF1F8;
+  --verde: #2E9E5B;
+  --verde-claro: #D7F0E0;
+  --rojo: #B3392F;
+  --rojo-claro: #F8DAD7;
+  --gris: #cfd8e3;
+  --texto: #1d2733;
+  --texto-suave: #5b6b7c;
+}
+
+* { box-sizing: border-box; }
+html, body { height: 100%; }
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Arial, sans-serif;
+  color: var(--texto);
+  background: #f3f6fa;
+}
+
+/* ---------- Pantalla de conexión ---------- */
+#login {
+  max-width: 420px;
+  margin: 10vh auto;
+  background: #fff;
+  border: 2px solid var(--azul);
+  border-radius: 10px;
+  padding: 28px;
+}
+#login h1 { font-size: 20px; color: var(--azul); margin: 0 0 4px; }
+#login p { color: var(--texto-suave); font-size: 14px; margin: 0 0 18px; }
+#login label { display: block; font-size: 13px; margin: 12px 0 4px; color: var(--texto-suave); }
+#login input {
+  width: 100%; padding: 9px 10px; font-size: 15px;
+  border: 2px solid var(--gris); border-radius: 6px;
+}
+#login button {
+  margin-top: 18px; width: 100%; padding: 10px; font-size: 15px;
+  background: var(--azul); color: #fff; border: none; border-radius: 6px; cursor: pointer;
+}
+#login button:disabled { opacity: .5; cursor: default; }
+#login .err { color: var(--rojo); font-size: 13px; margin-top: 10px; min-height: 18px; }
+
+/* ---------- App principal ---------- */
+#app { display: flex; flex-direction: column; height: 100vh; }
+
+#topbar {
+  display: flex; align-items: center; gap: 16px;
+  padding: 10px 16px; background: #fff; border-bottom: 2px solid var(--gris);
+  flex-wrap: wrap;
+}
+#topbar b { color: var(--azul); }
+.dot { display: inline-block; width: 11px; height: 11px; border-radius: 50%; margin-right: 6px; background: #b9c3cf; }
+.dot.online { background: var(--verde); }
+#peerBox { display: flex; align-items: center; gap: 8px; margin-left: auto; font-size: 14px; }
+#peerBox input { padding: 6px 8px; border: 2px solid var(--gris); border-radius: 6px; font-size: 14px; width: 190px; }
+#peerBox button { padding: 6px 10px; border: 2px solid var(--azul); background: var(--azul-claro); color: var(--azul); border-radius: 6px; cursor: pointer; font-size: 13px; }
+#connState { font-size: 13px; color: var(--texto-suave); }
+
+#main { flex: 1; display: flex; gap: 12px; padding: 12px; min-height: 0; }
+
+/* ---------- Video ---------- */
+.video-pane { flex: 1.5; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
+.video-box { flex: 1; background: #202833; border-radius: 10px; position: relative; overflow: hidden; min-height: 240px; }
+.video-box video { width: 100%; height: 100%; object-fit: cover; background: #202833; }
+.video-box .placeholder {
+  position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+  color: #9fb0c3; font-size: 15px; text-align: center; padding: 20px;
+}
+.pip { position: absolute; right: 14px; bottom: 14px; width: 170px; height: 105px; border-radius: 8px; border: 2px solid #fff; overflow: hidden; background: #46566a; }
+.pip video { width: 100%; height: 100%; object-fit: cover; }
+
+#incomingCall {
+  background: var(--verde-claro); border: 2px solid var(--verde); border-radius: 8px;
+  padding: 10px 14px; display: flex; align-items: center; gap: 10px; font-size: 14px;
+}
+#incomingCall button { padding: 7px 14px; border-radius: 6px; cursor: pointer; font-size: 14px; border: 2px solid; }
+#incomingCall .accept { background: var(--verde-claro); border-color: var(--verde); color: #17603a; }
+#incomingCall .reject { background: var(--rojo-claro); border-color: var(--rojo); color: #7a1f18; }
+
+.controls { display: flex; gap: 8px; flex-wrap: wrap; }
+.btn { padding: 10px 16px; border-radius: 6px; border: 2px solid var(--azul); background: var(--azul-claro); color: var(--azul); font-size: 14px; cursor: pointer; }
+.btn:disabled { opacity: .45; cursor: default; }
+.btn.call { background: var(--verde-claro); border-color: var(--verde); color: #17603a; }
+.btn.hangup { background: var(--rojo-claro); border-color: var(--rojo); color: #7a1f18; }
+.btn.active { background: var(--azul); color: #fff; }
+
+/* ---------- Chat ---------- */
+.chat-pane { flex: 1; display: flex; flex-direction: column; background: #fff; border: 2px solid var(--gris); border-radius: 10px; min-width: 300px; }
+.chat-hd { padding: 10px 12px; border-bottom: 2px solid var(--gris); font-weight: bold; color: var(--azul); }
+.messages { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+.msg { max-width: 82%; padding: 7px 10px; border-radius: 8px; background: var(--azul-claro); font-size: 14px; word-wrap: break-word; }
+.msg.me { align-self: flex-end; background: var(--verde-claro); }
+.msg.system { align-self: center; background: none; color: var(--texto-suave); font-size: 12px; }
+
+.file-card { border: 2px dashed #8aa3bb; border-radius: 6px; padding: 8px 10px; font-size: 13px; max-width: 82%; background: #fff; }
+.file-card.me { align-self: flex-end; }
+.file-card .bar { height: 9px; border-radius: 5px; background: #e1e7ee; margin-top: 6px; overflow: hidden; }
+.file-card .bar i { display: block; height: 100%; width: 0%; background: var(--azul); transition: width .15s; }
+.file-card a { color: var(--azul); }
+.file-card .fail { color: var(--rojo); }
+.file-card audio, .file-card video, .file-card img { max-width: 100%; margin-top: 6px; border-radius: 4px; display: block; }
+
+.chat-in { display: flex; gap: 6px; padding: 8px; border-top: 2px solid var(--gris); }
+.chat-in input[type=text] { flex: 1; padding: 8px 10px; border: 2px solid var(--gris); border-radius: 6px; font-size: 14px; }
+.chat-in button { padding: 8px 12px; border-radius: 6px; border: 2px solid var(--azul); background: var(--azul-claro); color: var(--azul); cursor: pointer; font-size: 13px; }
+.chat-in button:disabled { opacity: .45; cursor: default; }
+
+#errorBanner {
+  margin: 0 16px 10px; padding: 8px 12px; border-radius: 6px;
+  background: var(--rojo-claro); border: 2px solid var(--rojo); color: #7a1f18; font-size: 13px;
+  display: flex; justify-content: space-between; gap: 10px;
+}
+#errorBanner button { background: none; border: none; color: #7a1f18; cursor: pointer; font-weight: bold; }
+[hidden] { display: none !important; }

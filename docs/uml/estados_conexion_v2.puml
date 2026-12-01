@@ -1,0 +1,33 @@
+@startuml estados_conexion_v2
+' Diagrama de estados de la llamada (ACTUALIZADO, Fase 3) - coincide con call.js
+skinparam shadowing false
+skinparam dpi 220
+skinparam defaultFontName Liberation Sans
+skinparam defaultFontSize 11
+skinparam ArrowColor #444444
+skinparam StateBackgroundColor #EAF1F8
+skinparam StateBorderColor #355C7D
+skinparam NoteBackgroundColor #FFF8DC
+
+[*] --> idle
+idle --> calling : startCall() (clic en «Llamar»)
+idle --> incoming : llega "offer"
+calling --> connecting : llega "answer"
+incoming --> connecting : acceptCall() (clic en «Contestar»)
+incoming --> idle : rejectCall() / hangup remoto
+connecting --> connected : RTCPeerConnection.connectionState = "connected"
+connected --> disconnected : connectionState = "disconnected"
+disconnected --> connected : se recupera la ruta ICE
+disconnected --> idle : hangup (local o remoto)
+connecting --> idle : hangup (local o remoto)\no connectionState = "failed"
+connected --> idle : hangup() (clic en «Colgar»,\nel otro cuelga, o el otro se desconecta)
+calling --> idle : hangup remoto ("ocupado"/"rechazada")
+
+note right of idle
+  _cleanup() siempre deja el estado en "idle": detiene las
+  pistas locales, cierra el RTCPeerConnection y limpia la cola
+  de candidatos. Si connectionState pasa a "failed", se muestra
+  el error en la interfaz y se llama _cleanup() de inmediato
+  (no hay un estado "failed" persistente en el código actual).
+end note
+@enduml
